@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Fix build error: duplicated declarations in `src/core/util.ts` and `src/core/state.ts`.
+
 ## 0.2.0 - Phase 2
 - Code Quality (11 tools), Debugging (10), Testing (9), Performance Lab (6), Git Manager (9), Documentation (6).
 - New helpers: pt_quality, pt_debug, pt_testing, pt_perf, pt_docs; analyzer gained `perf` and `async`.
