@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 - Phase 2
+- Code Quality (11 tools), Debugging (10), Testing (9), Performance Lab (6), Git Manager (9), Documentation (6).
+- New helpers: pt_quality, pt_debug, pt_testing, pt_perf, pt_docs; analyzer gained `perf` and `async`.
+- Edits to your files are previewed or undoable; scripts only run after confirmation.
+
 ## 0.1.0 - Phase 1
 - Dashboard (webview) with dark/light/auto themes, score rings, trend chart, favorites, history, global search.
 - Code Intelligence: 14 tools powered by Python's `ast` (complexity, unused imports, dead code, duplicates, smells, import map, circular imports, health report, mypy integration).

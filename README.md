@@ -1,10 +1,10 @@
-<p align="center"><img src="media/banner.png" alt="Python Tools" width="100%"></p>
+<p align="center"><img src="media/banner.svg" alt="Python Tools" width="100%"></p>
 
 # Python Tools
 
 A complete Python workspace inside VS Code. Everything runs on your machine, using your interpreter. AI is optional and bring-your-own-key.
 
-## What works in this release (Phase 1)
+## What works in this release (Phase 1 + 2)
 
 | Section | Tools |
 |---|---|
@@ -13,9 +13,17 @@ A complete Python workspace inside VS Code. Everything runs on your machine, usi
 | **Security Center** | Security Audit, Secrets, API Keys, Passwords, Insecure Functions, Injection, Deserialization, Cryptography, TLS, Configuration, Sensitive Data, Permissions, Package Vulnerability Scanner (OSV), Report Generator |
 | **Environments** | Inspector, Detect Versions, Switch Interpreter, Create (venv, uv, conda), Delete, Clone, Health Check, Compare, Export, Import, Backup, Recovery, Cleanup, Managers |
 | **Packages** | Installed, Install, Uninstall, Outdated, Update, PyPI lookup, Inspector, Dependency Tree, Version Manager, Conflicts, Unused, Requirements Generator and Validator, Lock File Inspector, Sizes, Licenses |
+| **Code Quality** | Auto Formatter and Import Organizer (Ruff, Black, isort; preview first), Ruff Lint, PEP 8 checker, Naming, Docstring Validator, Type Hint suggestions, Code Modernizer, Python Version Compatibility Checker, Docstring Generator and Unused Import Remover (undoable edits) |
+| **Debugging** | Smart Error Diagnosis (paste or select a traceback), Run and Diagnose, Syntax Errors, Import Error Resolver, Undefined Names, Infinite Loops, Null Reference, Exceptions, Memory Leak patterns, Error History |
+| **Testing** | Test Runner (pytest or unittest), Failed Test Analyzer, Test Explorer, Coverage (Coverage.py), Missing Test Detector, Test, Mock and Fixture generators, Markdown test report |
+| **Performance Lab** | CPU Profiler (cProfile), Memory Profiler (tracemalloc), Execution Time Analyzer, before/after Benchmark, Optimization Suggestions, Async Performance Analyzer |
+| **Git Manager** | Status Dashboard, Branch Inspector, Commit History, Change Analyzer, Repository Health, .gitignore Generator, Release Notes, Version Bump, Dependency Change Tracker |
+| **Documentation** | README, API reference, Architecture, Mermaid class and import diagrams, Documentation Coverage |
 | **AI Assistant (optional)** | Explain project, file or function; fix error; refactor; generate tests, docs and code; detect bugs; optimize; security review; project Q&A |
 
-Sections marked **soon** in the sidebar (Debugging, Code Quality, Performance, Testing, Web, Data, AI/ML, Automation, Database, Docs, Project Generator, Git, Playground) are planned for later phases and are intentionally disabled.
+Sections marked **soon** in the sidebar (Web, Data Science, AI/ML, Automation, Database, Project Generator, Playground) are planned for Phase 3 and are intentionally disabled.
+
+Tools that run your code (Run and Diagnose, profilers, benchmark) always ask first. Tools that rewrite files (formatter, import sorter) preview first; docstring and import edits are applied in the editor so Ctrl+Z undoes them.
 
 ## Honest notes
 
@@ -37,10 +45,12 @@ Locally:
 
 ```bash
 npm install
-npm run package        # creates python-tools-0.1.0.vsix
+npm run package        # creates python-tools-0.2.0.vsix
 ```
 
 With GitHub Actions: push this folder to a repository. The workflow in `.github/workflows/build.yml` builds the `.vsix` and uploads it as the **python-tools-vsix** artifact (Actions tab, open the run, download the artifact). Tagging `v0.1.0` also attaches it to a release.
+
+Install the result with `code --install-extension python-tools-0.2.0.vsix` or **Extensions: Install from VSIX**.
 
 ## Project layout
 
@@ -52,7 +62,7 @@ src/
   core/                 python resolver, http, state, logger, types
   modules/              analysis, environments, packages, ai, sections, registry
   ui/                   webview panel, HTML shell, tree view
-python/                 stdlib-only helpers (pt_analyzer, pt_security, pt_packages)
+python/                 stdlib-only helpers (analyzer, security, packages, quality, debug, testing, perf, docs)
 media/                  icons (16-512 px), activity icon, banner, webview CSS and JS
 scripts/gen-icons.py    regenerates PNG icons from icon.svg
 ```

@@ -2,7 +2,7 @@
   "name": "python-tools",
   "displayName": "Python Tools",
   "description": "A complete Python workspace for VS Code: code intelligence, security audit, environment and package management, and optional bring-your-own-key AI assistance.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "radwanalmsora",
   "license": "MIT",
   "icon": "media/icon.png",
