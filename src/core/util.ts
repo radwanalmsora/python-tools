@@ -44,65 +44,6 @@ export function tail(text: string, lines = 40): string {
   return l.slice(-lines).join('\n');
 }
 
-// ---------------------------------------------------------------- shared UI helpers (phase 2)
-import * as fs from 'fs';
-import type { ToolContext } from './types';
-
-export async function offerSave(root: string | undefined, rel: string, content: string): Promise<void> {
-  if (!root) { return; }
-  const pick = await vscode.window.showInformationMessage(`Save the generated content as ${rel} in the workspace?`, 'Save', 'Not now');
-  if (pick !== 'Save') { return; }
-  const full = path.join(root, rel);
-  if (fs.existsSync(full)) {
-    const ow = await vscode.window.showWarningMessage(`${rel} already exists. Overwrite it?`, { modal: true }, 'Overwrite');
-    if (ow !== 'Overwrite') { return; }
-  }
-  await fs.promises.mkdir(path.dirname(full), { recursive: true });
-  await fs.promises.writeFile(full, content, 'utf8');
-  await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(vscode.Uri.file(full)), { preview: false });
-}
-
-export async function offerInstall(c: ToolContext, pkg: string): Promise<void> {
-  const pick = await vscode.window.showInformationMessage(`${pkg} is not installed in the active environment. Install it now?`, 'Install', 'Cancel');
-  if (pick !== 'Install') { return; }
-  await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: `Installing ${pkg}...` }, async () => {
-    const r = await c.svc.py.pip(['install', pkg]);
-    if (r.code === 0) { vscode.window.showInformationMessage(`${pkg} installed. Run the tool again.`); }
-    else { c.svc.log.error(r.stderr || r.error || ''); vscode.window.showErrorMessage(`Installing ${pkg} failed. See the Python Tools output channel.`); }
-  });
-}
-
-export function activePythonDoc(): vscode.TextDocument {
-  const ed = vscode.window.activeTextEditor;
-  if (!ed || ed.document.uri.scheme !== 'file' || ed.document.languageId !== 'python') {
-    throw new Error('Open a saved Python file in the editor first.');
-  }
-  return ed.document;
-}
-
-export async function saveIfDirty(doc: vscode.TextDocument): Promise<void> {
-  if (doc.isDirty && !(await doc.save())) { throw new Error('Save the file first.'); }
-}
-
-export async function applyLineEdits(doc: vscode.TextDocument, edits: { line?: number; startLine?: number; endLine?: number; text: string }[]): Promise<boolean> {
-  const we = new vscode.WorkspaceEdit();
-  for (const e of edits) {
-    if (e.startLine !== undefined && e.endLine !== undefined) { we.replace(doc.uri, new vscode.Range(e.startLine, 0, e.endLine, 0), e.text); }
-    else if (e.line !== undefined) { we.insert(doc.uri, new vscode.Position(e.line, 0), e.text); }
-  }
-  return vscode.workspace.applyEdit(we);
-}
-
-/** The active Python file, or a pick from the workspace. */
-export async function pickScript(root: string | undefined): Promise<string | undefined> {
-  const ed = vscode.window.activeTextEditor;
-  if (ed && ed.document.languageId === 'python' && ed.document.uri.scheme === 'file') { return ed.document.uri.fsPath; }
-  const files = await vscode.workspace.findFiles('**/*.py', '**/{node_modules,.venv,venv,env,site-packages,build,dist,.git}/**', 300);
-  if (!files.length) { throw new Error('No Python files found in the workspace.'); }
-  const pick = await vscode.window.showQuickPick(files.map((f) => ({ label: path.basename(f.fsPath), description: path.relative(root || '', f.fsPath), f })), { title: 'Python script to run', matchOnDescription: true });
-  return pick ? pick.f.fsPath : undefined;
-}
-
 // ---------------------------------------------------------------- shared helpers (phase 2)
 import * as fs from 'fs';
 import { ToolContext } from './types';

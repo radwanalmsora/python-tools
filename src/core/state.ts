@@ -5,7 +5,6 @@ export interface HistoryEntry { ts: number; tool: string; title: string; ok: boo
 export interface ErrorEntry { ts: number; type: string; message: string; file?: string | null; line?: number | null; source: string }
 export interface ScorePoint { ts: number; health: number; quality: number; security: number; performance: number }
 
-export interface ErrorEntry { ts: number; type: string; message: string; file?: string; line?: number; source: string }
 const MAX_HISTORY = 100;
 const MAX_SCORES = 40;
 
@@ -34,9 +33,6 @@ export class StateService {
   async addError(e: ErrorEntry): Promise<void> { await this.ctx.workspaceState.update('pt.errors', [e, ...this.errors()].slice(0, 200)); }
   async clearErrors(): Promise<void> { await this.ctx.workspaceState.update('pt.errors', []); }
 
-  errors(): ErrorEntry[] { return this.ctx.workspaceState.get<ErrorEntry[]>('pt.errors', []); }
-  async addError(e: ErrorEntry): Promise<void> { await this.ctx.workspaceState.update('pt.errors', [e, ...this.errors()].slice(0, 200)); }
-  async clearErrors(): Promise<void> { await this.ctx.workspaceState.update('pt.errors', []); }
 
   scores(): ScorePoint[] { return this.ctx.workspaceState.get<ScorePoint[]>('pt.scores', []); }
   async addScore(p: ScorePoint): Promise<ScorePoint[]> {
