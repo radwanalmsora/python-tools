@@ -3,9 +3,15 @@ import { intelligenceTools, securityTools } from './analysis';
 import { environmentTools } from './environments';
 import { packageTools } from './packages';
 import { aiTools, settingsTools } from './ai';
+import { qualityTools } from './quality';
+import { debuggingTools } from './debugging';
+import { testingTools } from './testing';
+import { performanceTools } from './performance';
+import { gitTools } from './git';
+import { docsTools } from './docs';
 
 export function buildTools(): ToolDef[] {
-  const all = [...intelligenceTools, ...environmentTools, ...packageTools, ...securityTools, ...aiTools, ...settingsTools];
+  const all = [...intelligenceTools, ...qualityTools, ...debuggingTools, ...environmentTools, ...packageTools, ...securityTools, ...testingTools, ...performanceTools, ...gitTools, ...docsTools, ...aiTools, ...settingsTools];
   const seen = new Set<string>();
   for (const t of all) {
     if (seen.has(t.id)) { throw new Error(`Duplicate tool id: ${t.id}`); }
