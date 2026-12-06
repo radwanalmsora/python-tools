@@ -1,4 +1,4 @@
-<p align="center"><img src="media/banner.svg" alt="Python Tools" width="100%"></p>
+<p align="center"><img src="media/banner.png" alt="Python Tools" width="100%"></p>
 
 # Python Tools
 
