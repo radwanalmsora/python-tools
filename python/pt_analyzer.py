@@ -804,8 +804,56 @@ def cmd_summary(ctx):
     return "Project structure", "%d files" % len(lines), [C.text_block("\n".join(lines[:400]))]
 
 
+def cmd_perf(ctx):
+    found = collect_perf(ctx["sources"])
+    if not found:
+        return "Optimization Suggestions", "No performance hints", [C.notice("ok", "No nested-loop, work-in-loop or string-concatenation patterns found.")]
+    rows = [[x["sev"], x["msg"], x["file"], x["line"]] for x in found]
+    links = [C.link(x["file"], x["line"]) for x in found]
+    rows, links, _ = cap(rows, links, ctx["limit"])
+    return "Optimization Suggestions", "%d hint(s)" % len(found), [C.table(["Severity", "Hint", "File", "Line"], rows, links),
+            C.notice("info", "Static hints. Confirm with the CPU Profiler before optimizing.")]
+
+
+BLOCKING = {"time.sleep": "blocks the whole event loop; use await asyncio.sleep()", "requests.get": "blocking HTTP call; use httpx.AsyncClient or aiohttp", "requests.post": "blocking HTTP call; use httpx.AsyncClient or aiohttp",
+            "requests.put": "blocking HTTP call", "requests.delete": "blocking HTTP call", "urllib.request.urlopen": "blocking network call", "subprocess.run": "blocking; use asyncio.create_subprocess_exec",
+            "subprocess.check_output": "blocking; use asyncio.create_subprocess_exec", "subprocess.call": "blocking; use asyncio.create_subprocess_exec", "os.system": "blocking; use asyncio.create_subprocess_shell",
+            "input": "blocks waiting for the user"}
+
+
+def cmd_async(ctx):
+    rows, links = [], []
+    n_async = 0
+    for s in ctx["sources"]:
+        for node, q, cls in iter_defs(s.tree):
+            if not isinstance(node, ast.AsyncFunctionDef):
+                continue
+            n_async += 1
+            stack = list(ast.iter_child_nodes(node))
+            while stack:
+                x = stack.pop()
+                if isinstance(x, FUNC + (ast.ClassDef, ast.Lambda)):
+                    continue
+                if isinstance(x, ast.Call):
+                    name = C.dotted(x.func) or ""
+                    if name in BLOCKING:
+                        rows.append(["high", "Blocking call in async function", "%s() in %s: %s" % (name, q, BLOCKING[name]), s.rel, x.lineno]); links.append(C.link(s.rel, x.lineno))
+                    elif name == "open":
+                        rows.append(["low", "Synchronous file I/O in async function", "open() in %s blocks briefly; use aiofiles or run_in_executor for large files" % q, s.rel, x.lineno]); links.append(C.link(s.rel, x.lineno))
+                if isinstance(x, (ast.For, ast.AsyncFor, ast.While)):
+                    awaits = [y for y in ast.walk(x) if isinstance(y, ast.Await)]
+                    if awaits and isinstance(x, ast.For):
+                        rows.append(["medium", "Sequential awaits in a loop", "%s awaits %d time(s) per iteration one after another; consider asyncio.gather()" % (q, len(awaits)), s.rel, x.lineno]); links.append(C.link(s.rel, x.lineno))
+                stack.extend(ast.iter_child_nodes(x))
+    if not n_async:
+        return "Async Performance Analyzer", "No async functions", [C.notice("info", "The project defines no async functions.")]
+    if not rows:
+        return "Async Performance Analyzer", "%d async function(s), no issues" % n_async, [C.notice("ok", "No blocking calls or sequential-await loops found in %d async function(s)." % n_async)]
+    return "Async Performance Analyzer", "%d issue(s) in %d async function(s)" % (len(rows), n_async), [C.table(["Severity", "Issue", "Detail", "File", "Line"], rows, links)]
+
+
 COMMANDS = {
-    "analyze": cmd_analyze, "complexity": cmd_complexity, "unused-imports": cmd_unused_imports, "dead-code": cmd_dead_code,
+    "perf": cmd_perf, "async": cmd_async, "analyze": cmd_analyze, "complexity": cmd_complexity, "unused-imports": cmd_unused_imports, "dead-code": cmd_dead_code,
     "duplicates": cmd_duplicates, "smells": cmd_smells, "functions": cmd_functions, "classes": cmd_classes, "variables": cmd_variables,
     "import-map": cmd_import_map, "circular": cmd_circular, "dependencies": cmd_dependencies, "health": cmd_health, "summary": cmd_summary,
 }
