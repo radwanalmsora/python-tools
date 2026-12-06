@@ -1,1 +1,66 @@
-# python-tools
+<p align="center"><img src="media/banner.svg" alt="Python Tools" width="100%"></p>
+
+# Python Tools
+
+A complete Python workspace inside VS Code. Everything runs on your machine, using your interpreter. AI is optional and bring-your-own-key.
+
+## What works in this release (Phase 1)
+
+| Section | Tools |
+|---|---|
+| **Dashboard** | Project health, quality, security and performance scores; trend chart; warnings; recommendations; quick actions; recent activity |
+| **Code Intelligence** | Code Health Report, Code Analyzer, Complexity, Unused Imports, Dead Code, Duplicates, Code Smells, Variable Inspector, Function and Class Analyzer, Dependency Analyzer, Import Mapper, Circular Imports, Type Checker (mypy) |
+| **Security Center** | Security Audit, Secrets, API Keys, Passwords, Insecure Functions, Injection, Deserialization, Cryptography, TLS, Configuration, Sensitive Data, Permissions, Package Vulnerability Scanner (OSV), Report Generator |
+| **Environments** | Inspector, Detect Versions, Switch Interpreter, Create (venv, uv, conda), Delete, Clone, Health Check, Compare, Export, Import, Backup, Recovery, Cleanup, Managers |
+| **Packages** | Installed, Install, Uninstall, Outdated, Update, PyPI lookup, Inspector, Dependency Tree, Version Manager, Conflicts, Unused, Requirements Generator and Validator, Lock File Inspector, Sizes, Licenses |
+| **AI Assistant (optional)** | Explain project, file or function; fix error; refactor; generate tests, docs and code; detect bugs; optimize; security review; project Q&A |
+
+Sections marked **soon** in the sidebar (Debugging, Code Quality, Performance, Testing, Web, Data, AI/ML, Automation, Database, Docs, Project Generator, Git, Playground) are planned for later phases and are intentionally disabled.
+
+## Honest notes
+
+- Analysis is **static and heuristic**. Scores are for trends, not guarantees. Dead-code and security findings are leads to review.
+- Package Vulnerability Scanner sends package names and versions to `api.osv.dev` only after you confirm.
+- Cloud AI features send code only after a confirmation dialog (setting: `pythonTools.ai.confirmBeforeSending`). Ollama on localhost sends nothing off your machine.
+- Keys are stored with the VS Code **SecretStorage** API. No developer key is bundled. No core feature needs a key.
+- The logo is a stylized two-snake mark inspired by Python. The Python logo is a trademark of the Python Software Foundation; replace `media/icon.svg` if you need a different mark.
+
+## Requirements
+
+- VS Code 1.75 or newer (Windows, macOS, Linux).
+- Python 3.8 or newer on the machine. `pip`, `mypy` and `uv`/`conda` are only needed by the tools that use them.
+- Trusted workspace (tools run Python and pip).
+
+## Build the .vsix
+
+Locally:
+
+```bash
+npm install
+npm run package        # creates python-tools-0.1.0.vsix
+```
+
+With GitHub Actions: push this folder to a repository. The workflow in `.github/workflows/build.yml` builds the `.vsix` and uploads it as the **python-tools-vsix** artifact (Actions tab, open the run, download the artifact). Tagging `v0.1.0` also attaches it to a release.
+
+## Project layout
+
+```
+src/
+  extension.ts          activation and commands
+  runner.ts             runs tools, history, events
+  overview.ts           dashboard metrics
+  core/                 python resolver, http, state, logger, types
+  modules/              analysis, environments, packages, ai, sections, registry
+  ui/                   webview panel, HTML shell, tree view
+python/                 stdlib-only helpers (pt_analyzer, pt_security, pt_packages)
+media/                  icons (16-512 px), activity icon, banner, webview CSS and JS
+scripts/gen-icons.py    regenerates PNG icons from icon.svg
+```
+
+## Settings
+
+`pythonTools.pythonPath`, `pythonTools.theme`, `pythonTools.excludeDirs`, `pythonTools.ai.provider`, `pythonTools.ai.models`, `pythonTools.ai.ollamaUrl`, `pythonTools.ai.confirmBeforeSending`.
+
+## License
+
+MIT

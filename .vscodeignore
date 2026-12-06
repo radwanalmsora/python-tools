@@ -1,0 +1,12 @@
+.vscode/**
+.github/**
+src/**
+scripts/**
+node_modules/**
+tsconfig.json
+esbuild.js
+**/*.map
+**/__pycache__/**
+**/*.pyc
+.gitignore
+package-lock.json
