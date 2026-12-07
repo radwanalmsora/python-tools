@@ -11,6 +11,7 @@ export interface FileLink { file: string; line?: number | null }
 export type Block =
   | { t: 'stats'; items: { label: string; value: string | number; tone?: Tone }[] }
   | { t: 'table'; columns: string[]; rows: Cell[][]; links?: (FileLink | null)[] }
+  | { t: 'bars'; title?: string; unit?: string; items: { label: string; value: number }[] }
   | { t: 'text'; text: string }
   | { t: 'kv'; items: [string, string][] }
   | { t: 'notice'; tone: Tone; text: string };

@@ -18,6 +18,7 @@ function blockToMarkdown(b: Block): string {
   switch (b.t) {
     case 'stats': return b.items.map((i) => `- **${i.label}:** ${i.value}`).join('\n');
     case 'kv': return b.items.map(([k, v]) => `- **${k}:** ${v}`).join('\n');
+    case 'bars': return (b.title ? `**${b.title}**\n\n` : '') + b.items.map((i) => `- ${i.label}: ${i.value}${b.unit || ''}`).join('\n');
     case 'text': return '```\n' + b.text + '\n```';
     case 'notice': return `> ${b.text}`;
     case 'table': {
