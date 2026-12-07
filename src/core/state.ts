@@ -44,6 +44,11 @@ export class StateService {
     return next;
   }
 
+  wsGet<T>(key: string, fallback: T): T { return this.ctx.workspaceState.get<T>(key, fallback); }
+  async wsSet(key: string, value: unknown): Promise<void> { await this.ctx.workspaceState.update(key, value); }
+  globalGet<T>(key: string, fallback: T): T { return this.ctx.globalState.get<T>(key, fallback); }
+  async globalSet(key: string, value: unknown): Promise<void> { await this.ctx.globalState.update(key, value); }
+
   getOverview(): Overview | undefined { return this.overview; }
   setOverview(o: Overview): void { this.overview = o; }
 }
