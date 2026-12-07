@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 - Phase 3b (all sections implemented)
+- Web Toolkit (13 tools), Data Science (12), AI and ML (10). 207 tools in total.
+- New `bars` result block (bar charts) in the dashboard; HTTP client returns headers and timing.
+- New helpers: pt_web, pt_data, pt_ml. Model files are only scanned, never loaded or unpickled.
+
 ## 0.3.0 - Phase 3a
 - Project Generator (14 tools), Playground (7), Automation (9), Database (16, SQLite).
 - New helpers: pt_generator, pt_playground, pt_automation, pt_database.

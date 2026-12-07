@@ -1,0 +1,111 @@
+{
+  "name": "python-tools",
+  "displayName": "Python Tools",
+  "description": "A complete Python workspace for VS Code: code intelligence, security audit, environment and package management, and optional bring-your-own-key AI assistance.",
+  "version": "0.4.0",
+  "publisher": "radwanalmsora",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": { "color": "#0f0d1a", "theme": "dark" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Linters", "Other"],
+  "keywords": ["python", "tools", "security", "packages", "virtualenv", "analysis", "dashboard", "ai"],
+  "repository": { "type": "git", "url": "https://github.com/radwanalmsora/python-tools.git" },
+  "bugs": { "url": "https://github.com/radwanalmsora/python-tools/issues" },
+  "homepage": "https://github.com/radwanalmsora/python-tools#readme",
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Python Tools runs Python and pip. In an untrusted workspace the tools stay disabled.",
+      "restrictedConfigurations": ["pythonTools.pythonPath"]
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "pythonTools", "title": "Python Tools", "icon": "media/activity.svg" }]
+    },
+    "views": {
+      "pythonTools": [{ "id": "pythonTools.tools", "name": "Tools" }]
+    },
+    "viewsWelcome": [],
+    "commands": [
+      { "command": "pythonTools.openDashboard", "title": "Open Dashboard", "category": "Python Tools", "icon": "$(dashboard)" },
+      { "command": "pythonTools.searchTools", "title": "Search Tools", "category": "Python Tools", "icon": "$(search)" },
+      { "command": "pythonTools.selectInterpreter", "title": "Select Interpreter", "category": "Python Tools" },
+      { "command": "pythonTools.refresh", "title": "Refresh Project Analysis", "category": "Python Tools", "icon": "$(refresh)" },
+      { "command": "pythonTools.clearHistory", "title": "Clear Activity History", "category": "Python Tools" },
+      { "command": "pythonTools.ai.manageKeys", "title": "AI: Manage API Keys", "category": "Python Tools" },
+      { "command": "pythonTools.ai.selectProvider", "title": "AI: Select Provider", "category": "Python Tools" },
+      { "command": "pythonTools.ai.explainSelection", "title": "AI: Explain Selection or File", "category": "Python Tools" },
+      { "command": "pythonTools.ai.detectBugs", "title": "AI: Detect Bugs", "category": "Python Tools" },
+      { "command": "pythonTools.ai.generateTests", "title": "AI: Generate Tests", "category": "Python Tools" },
+      { "command": "pythonTools.runTool", "title": "Run Tool", "category": "Python Tools" },
+      { "command": "pythonTools.openSection", "title": "Open Section", "category": "Python Tools" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "pythonTools.runTool", "when": "false" },
+        { "command": "pythonTools.openSection", "when": "false" }
+      ],
+      "view/title": [
+        { "command": "pythonTools.openDashboard", "when": "view == pythonTools.tools", "group": "navigation@1" },
+        { "command": "pythonTools.searchTools", "when": "view == pythonTools.tools", "group": "navigation@2" }
+      ],
+      "editor/context": [
+        { "command": "pythonTools.ai.explainSelection", "when": "editorLangId == python", "group": "pythonTools@1" },
+        { "command": "pythonTools.ai.detectBugs", "when": "editorLangId == python", "group": "pythonTools@2" }
+      ]
+    },
+    "configuration": {
+      "title": "Python Tools",
+      "properties": {
+        "pythonTools.pythonPath": {
+          "type": "string", "default": "", "scope": "machine-overridable",
+          "markdownDescription": "Path to the Python interpreter used by all tools. Leave empty to auto-detect (workspace `.venv`, then system Python)."
+        },
+        "pythonTools.theme": {
+          "type": "string", "enum": ["auto", "dark", "light"], "default": "dark",
+          "description": "Dashboard color theme. 'auto' follows the VS Code theme."
+        },
+        "pythonTools.excludeDirs": {
+          "type": "array", "items": { "type": "string" }, "default": [],
+          "description": "Extra folder names to skip during analysis (virtual environments, node_modules, build and dist are always skipped)."
+        },
+        "pythonTools.ai.provider": {
+          "type": "string", "enum": ["none", "openai", "anthropic", "gemini", "ollama"], "default": "none",
+          "description": "Optional AI provider. 'none' disables every AI feature. Core tools never need AI."
+        },
+        "pythonTools.ai.models": {
+          "type": "object", "default": { "openai": "gpt-4o-mini", "anthropic": "claude-sonnet-5-5", "gemini": "gemini-2.0-flash", "ollama": "llama3.1" },
+          "description": "Model name used for each provider. Change these to any model your key can access."
+        },
+        "pythonTools.ai.ollamaUrl": {
+          "type": "string", "default": "http://localhost:11434", "description": "Base URL of your Ollama server."
+        },
+        "pythonTools.ai.confirmBeforeSending": {
+          "type": "boolean", "default": true,
+          "description": "Ask for confirmation before any code or project structure is sent to a cloud AI provider."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "check:python": "python -m compileall -q python",
+    "vscode:prepublish": "node esbuild.js --production",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.0",
+    "@types/vscode": "1.75.0",
+    "@vscode/vsce": "^2.32.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}
