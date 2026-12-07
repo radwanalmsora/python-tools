@@ -92,6 +92,10 @@ def stats(items):
     return {"t": "stats", "items": [{"label": a, "value": b, "tone": c} if c else {"label": a, "value": b} for a, b, c in items]}
 
 
+def bars(title, items, unit=""):
+    return {"t": "bars", "title": title, "unit": unit, "items": [{"label": str(a), "value": b} for a, b in items]}
+
+
 def notice(tone, text):
     return {"t": "notice", "tone": tone, "text": text}
 
