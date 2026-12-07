@@ -191,11 +191,20 @@
     draw();
     return wrap;
   }
+  function renderBars(b) {
+    var max = Math.max.apply(null, b.items.map(function (i) { return i.value; }).concat([1e-9]));
+    return h('div', { class: 'bars', role: 'img', 'aria-label': b.title || 'Bar chart' }, b.title ? h('div', { class: 'bars-title', text: b.title }) : null,
+      b.items.map(function (i) {
+        var bar = h('div', { class: 'bar' }); bar.style.width = Math.max(1, (i.value / max) * 100) + '%';
+        return h('div', { class: 'bar-row' }, h('span', { class: 'bar-label', title: i.label, text: i.label }), h('div', { class: 'bar-track' }, bar), h('span', { class: 'bar-val', text: String(i.value) + (b.unit || '') }));
+      }));
+  }
   function renderBlock(b) {
     switch (b.t) {
       case 'stats': return h('div', { class: 'stats' }, b.items.map(function (i) { return h('div', { class: 'card stat ' + (i.tone || '') }, h('b', { text: String(i.value) }), h('span', { text: i.label })); }));
       case 'table': return renderTable(b);
       case 'kv': return h('dl', { class: 'kv' }, b.items.map(function (p) { return [h('dt', { text: p[0] }), h('dd', { text: p[1] })]; }));
+      case 'bars': return renderBars(b);
       case 'text': return h('div', null, h('pre', { class: 'text', text: b.text }), h('button', { class: 'btn small', style: 'margin-top:6px', onclick: function () { send({ type: 'copy', text: b.text }); } }, icon('copy'), 'Copy'));
       case 'notice': return h('div', { class: 'notice ' + (b.tone || 'info'), role: 'status', text: b.text });
     }
