@@ -4,7 +4,7 @@
 
 A complete Python workspace inside VS Code. Everything runs on your machine, using your interpreter. AI is optional and bring-your-own-key.
 
-## What works in this release (Phase 1 + 2)
+## What works in this release (Phase 1, 2 and 3a)
 
 | Section | Tools |
 |---|---|
@@ -19,9 +19,13 @@ A complete Python workspace inside VS Code. Everything runs on your machine, usi
 | **Performance Lab** | CPU Profiler (cProfile), Memory Profiler (tracemalloc), Execution Time Analyzer, before/after Benchmark, Optimization Suggestions, Async Performance Analyzer |
 | **Git Manager** | Status Dashboard, Branch Inspector, Commit History, Change Analyzer, Repository Health, .gitignore Generator, Release Notes, Version Bump, Dependency Change Tracker |
 | **Documentation** | README, API reference, Architecture, Mermaid class and import diagrams, Documentation Coverage |
+| **Project Generator** | 13 runnable templates (basic, CLI, package, Flask, FastAPI, Django, Telegram bot, Discord bot, scraper, tkinter desktop app, data science, automation, ML) with Python version, tests, formatter, Git and dependency manager options |
+| **Playground** | Regex Tester (Python syntax), JSON Playground, Quick Python Runner with history and output diff, Saved Snippets, REPL terminal |
+| **Automation** | Cron Builder and explainer, schedule command generator, Task Runner, Batch Script Runner, Folder Watcher, File Organizer and Bulk Renamer (preview first, undoable), Log File Analyzer |
+| **Database (SQLite)** | Browser, Table Inspector, SQL Runner (read-only unless confirmed), Query Analyzer, Schema diagram, Backup and Restore, CSV and SQL export, CSV import, Comparison, Migrations, ORM Inspector |
 | **AI Assistant (optional)** | Explain project, file or function; fix error; refactor; generate tests, docs and code; detect bugs; optimize; security review; project Q&A |
 
-Sections marked **soon** in the sidebar (Web, Data Science, AI/ML, Automation, Database, Project Generator, Playground) are planned for Phase 3 and are intentionally disabled.
+Sections marked **soon** in the sidebar (Web Toolkit, Data Science, AI/ML) are planned for Phase 3b and are intentionally disabled. The Database tools support SQLite only; PostgreSQL, MySQL and MongoDB need drivers and are not included.
 
 Tools that run your code (Run and Diagnose, profilers, benchmark) always ask first. Tools that rewrite files (formatter, import sorter) preview first; docstring and import edits are applied in the editor so Ctrl+Z undoes them.
 
@@ -45,12 +49,12 @@ Locally:
 
 ```bash
 npm install
-npm run package        # creates python-tools-0.2.0.vsix
+npm run package        # creates python-tools-0.3.0.vsix
 ```
 
 With GitHub Actions: push this folder to a repository. The workflow in `.github/workflows/build.yml` builds the `.vsix` and uploads it as the **python-tools-vsix** artifact (Actions tab, open the run, download the artifact). Tagging `v0.1.0` also attaches it to a release.
 
-Install the result with `code --install-extension python-tools-0.2.0.vsix` or **Extensions: Install from VSIX**.
+Install the result with `code --install-extension python-tools-0.3.0.vsix` or **Extensions: Install from VSIX**.
 
 ## Project layout
 
@@ -62,7 +66,7 @@ src/
   core/                 python resolver, http, state, logger, types
   modules/              analysis, environments, packages, ai, sections, registry
   ui/                   webview panel, HTML shell, tree view
-python/                 stdlib-only helpers (analyzer, security, packages, quality, debug, testing, perf, docs)
+python/                 stdlib-only helpers (analyzer, security, packages, quality, debug, testing, perf, docs, generator, playground, automation, database)
 media/                  icons (16-512 px), activity icon, banner, webview CSS and JS
 scripts/gen-icons.py    regenerates PNG icons from icon.svg
 ```

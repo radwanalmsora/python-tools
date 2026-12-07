@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - Phase 3a
+- Project Generator (14 tools), Playground (7), Automation (9), Database (16, SQLite).
+- New helpers: pt_generator, pt_playground, pt_automation, pt_database.
+- File moves and renames are previewed and undoable; SQL that changes data needs confirmation.
+
 ## 0.2.1
 - Fix build error: duplicated declarations in `src/core/util.ts` and `src/core/state.ts`.
 
