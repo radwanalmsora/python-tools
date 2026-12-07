@@ -19,7 +19,7 @@ async function pick<T extends string>(title: string, items: { label: T; descript
   return p ? (p.label as T) : undefined;
 }
 
-async function createProject(c: ToolContext, templateId: string | undefined): Promise<ToolResult | undefined> {
+export async function createProject(c: ToolContext, templateId: string | undefined): Promise<ToolResult | undefined> {
   const meta = (await c.svc.py.helper(c, 'pt_generator.py', 'templates', [], { needsRoot: false })).templates as { id: string; desc: string }[];
   let id = templateId;
   if (!id) {

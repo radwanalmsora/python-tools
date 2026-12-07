@@ -13,9 +13,12 @@ import { generatorTools } from './generator';
 import { playgroundTools } from './playground';
 import { automationTools } from './automation';
 import { databaseTools } from './database';
+import { webTools } from './web';
+import { dataTools } from './data';
+import { mlTools } from './aiml';
 
 export function buildTools(): ToolDef[] {
-  const all = [...intelligenceTools, ...qualityTools, ...debuggingTools, ...environmentTools, ...packageTools, ...securityTools, ...testingTools, ...performanceTools, ...gitTools, ...docsTools, ...generatorTools, ...playgroundTools, ...automationTools, ...databaseTools, ...aiTools, ...settingsTools];
+  const all = [...intelligenceTools, ...qualityTools, ...debuggingTools, ...environmentTools, ...packageTools, ...securityTools, ...testingTools, ...performanceTools, ...gitTools, ...docsTools, ...generatorTools, ...playgroundTools, ...automationTools, ...databaseTools, ...webTools, ...dataTools, ...mlTools, ...aiTools, ...settingsTools];
   const seen = new Set<string>();
   for (const t of all) {
     if (seen.has(t.id)) { throw new Error(`Duplicate tool id: ${t.id}`); }
